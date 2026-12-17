@@ -1,0 +1,29 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sigaret",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "account_id": "99ab71a2432ef800b58f52c16bbf56bf",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/img/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "sigaret-db",
+      "database_id": "800f653b-7a42-42df-acab-b426b3d9ed8b",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "BUCKET",
+      "bucket_name": "sigaret"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}

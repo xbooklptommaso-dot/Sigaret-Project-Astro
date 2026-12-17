@@ -1,0 +1,1 @@
+ALTER TABLE packs ADD COLUMN owner_hash TEXT NOT NULL DEFAULT '';

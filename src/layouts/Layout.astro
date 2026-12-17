@@ -1,0 +1,29 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+}
+const { title = "Pack archive" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content="A WebGL gallery of cigarette pack designs. Packs are 3D boxes you browse in a row or a grid, flip to see the back, and open to read the story and see marketing images." />
+    <script is:inline>
+      (() => {
+        const mq = matchMedia("(prefers-color-scheme: dark)");
+        const apply = () => document.documentElement.classList.toggle("dark", mq.matches);
+        apply();
+        mq.addEventListener("change", apply);
+      })();
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
